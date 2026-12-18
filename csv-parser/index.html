@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0f3f1">
+  <title>Class Wrapped 2026 — Survey results</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f0f3f1;
+      --card: #ffffff;
+      --ink: #20231f;
+      --muted: #777a72;
+      --line: #e8e7df;
+      --green: #2f725b;
+      --green-soft: #e5f0e9;
+      --orange: #e28b54;
+      --orange-soft: #faeee4;
+      --blue: #667dba;
+      --shadow: 0 12px 32px rgba(38, 42, 34, .045);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 10% 0%, rgba(196, 226, 209, .55), transparent 34%),
+        radial-gradient(ellipse at 95% 16%, rgba(219, 216, 240, .45), transparent 31%),
+        linear-gradient(135deg, #f1f5f0 0%, #f5f4f8 56%, #faf4ed 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      font: 14px/1.5 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    button, input { font: inherit; }
+    button { color: inherit; }
+
+    .shell { max-width: 1440px; margin: 0 auto; padding: 28px 42px 64px; }
+
+    .topbar, .brand, .top-actions, .section-heading, .card-heading,
+    .stat-label, .option-toolbar, .footer-note {
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar { justify-content: space-between; gap: 20px; margin-bottom: 48px; }
+    .brand { gap: 11px; font-size: 13px; font-weight: 700; letter-spacing: .01em; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--green);
+      color: white;
+      font-size: 17px;
+    }
+    .top-actions { gap: 10px; }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 760px; margin-bottom: 12px; font-size: clamp(36px, 5vw, 58px); line-height: 1.04; letter-spacing: -.055em; }
+    .intro { max-width: 600px; margin-bottom: 0; color: var(--muted); font-size: 16px; }
+    .hero-row {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 32px;
+      margin-bottom: 34px;
+      padding: 38px;
+      overflow: hidden;
+      border-radius: 24px;
+      background: linear-gradient(118deg, #1d5143 0%, #2d6856 52%, #456c7b 100%);
+      box-shadow: 0 20px 48px rgba(37, 76, 61, .16);
+    }
+    .hero-row::after {
+      position: absolute;
+      top: -150px;
+      right: -55px;
+      width: 390px;
+      height: 390px;
+      border: 1px solid rgba(255, 255, 255, .13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 34px rgba(255, 255, 255, .035), 0 0 0 70px rgba(255, 255, 255, .025);
+      content: "";
+      pointer-events: none;
+    }
+    .hero-row > * { position: relative; z-index: 1; }
+    .hero-row .eyebrow { color: #b9e3ca; }
+    .hero-row h1 { color: #ffffff; }
+    .hero-row .intro { color: #e0eee7; }
+    .hero-badge { flex: 0 0 auto; padding: 11px 15px; border: 1px solid rgba(255, 255, 255, .24); border-radius: 999px; background: rgba(255, 255, 255, .11); color: #ffffff; font-size: 12px; font-weight: 700; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--card);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .button:hover { transform: translateY(-1px); border-color: #b7c8bb; }
+    .button.primary { border-color: var(--green); background: var(--green); color: white; }
+    .button:focus-visible, input:focus-visible { outline: 3px solid #a9cbb7; outline-offset: 2px; }
+    #csv-file { display: none; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 50px; }
+    .stat {
+      min-height: 140px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .stat-label { justify-content: space-between; gap: 8px; margin-bottom: 20px; color: var(--muted); font-size: 12px; font-weight: 600; }
+    .stat-icon { color: var(--green); font-size: 16px; }
+    .stat-value { margin-bottom: 1px; font-size: 32px; font-weight: 750; line-height: 1.1; letter-spacing: -.04em; }
+    .stat-detail { color: var(--muted); font-size: 11px; }
+
+    .section-heading { justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+    .section-heading h2 { margin: 0 0 4px; font-size: 23px; letter-spacing: -.035em; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+    .section-kicker { color: var(--muted); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .charts { column-count: 2; column-gap: 16px; }
+    .chart-card {
+      display: inline-block;
+      min-width: 0;
+      width: 100%;
+      margin: 0 0 16px;
+      padding: 19px 20px 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      break-inside: avoid;
+    }
+    .card-heading { justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 5px; }
+    .card-heading h3 { margin: 0; font-size: 14px; line-height: 1.35; letter-spacing: -.01em; }
+    .card-icon { flex: 0 0 auto; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: var(--green-soft); color: var(--green); font-size: 15px; }
+    .card-meta { margin-bottom: 14px; color: var(--muted); font-size: 11px; }
+    .chart-rows { padding-right: 4px; }
+    .bar-row { display: grid; grid-template-columns: minmax(92px, 36%) minmax(44px, 1fr) 32px; gap: 9px; align-items: center; min-height: 31px; padding: 3px 0; }
+    .bar-label { color: #4a4e47; font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; }
+    .bar-track { display: block; height: 10px; overflow: hidden; border-radius: 8px; background: #edf0ec; }
+    .bar-fill { display: block; height: 100%; min-width: 2px; border-radius: inherit; background: var(--green); }
+    .bar-row:nth-child(3n + 2) .bar-fill { background: var(--orange); }
+    .bar-row:nth-child(3n) .bar-fill { background: var(--blue); }
+    .bar-count { color: var(--ink); font-size: 11px; font-weight: 700; text-align: right; }
+    .empty-chart { padding: 12px 0; color: var(--muted); font-size: 12px; }
+    .chart-note { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #f0efe9; color: var(--muted); font-size: 10px; }
+
+    .options-section { margin-top: 52px; }
+    .option-toolbar { justify-content: space-between; gap: 14px; margin: 22px 0 16px; }
+    .search-wrap { position: relative; flex: 1 1 320px; max-width: 460px; }
+    .search-wrap span { position: absolute; top: 9px; left: 12px; color: #85877f; }
+    .search {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 12px 8px 35px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--ink);
+    }
+    .option-count { color: var(--muted); font-size: 11px; white-space: nowrap; }
+    .option-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+    .option-group {
+      min-width: 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+    }
+    .option-group h3 { margin: 0 0 12px; font-size: 12px; line-height: 1.4; }
+    .option-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .option-chip {
+      max-width: 100%;
+      padding: 5px 9px;
+      overflow: hidden;
+      border: 1px solid #e8e9e2;
+      border-radius: 999px;
+      background: #fafaf7;
+      color: #51554e;
+      font-size: 10px;
+      text-overflow: ellipsis;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .option-chip strong { margin-left: 5px; color: var(--green); }
+    .option-empty { color: var(--muted); font-size: 11px; }
+    .footer-note { justify-content: space-between; gap: 12px; margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    .status { min-height: 18px; margin: 10px 0 0; color: var(--muted); font-size: 11px; }
+    .status.error { color: #a33e32; }
+
+    @media (max-width: 850px) {
+      .shell { padding: 24px 22px 48px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .option-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .shell { padding: 18px 15px 38px; }
+      .topbar { margin-bottom: 34px; }
+      .top-actions .button:not(.primary) { display: none; }
+      .hero-row { display: block; padding: 24px 21px; border-radius: 20px; }
+      .hero-badge { display: inline-block; margin-top: 18px; }
+      .charts { column-count: 1; }
+      .option-groups { grid-template-columns: minmax(0, 1fr); }
+      .stats { gap: 9px; }
+      .stat { min-height: 125px; padding: 15px; }
+      .stat-value { font-size: 28px; }
+      .stat-label { margin-bottom: 15px; }
+      .section-heading { align-items: flex-start; }
+      .option-toolbar { align-items: flex-start; flex-direction: column; }
+      .search-wrap { flex-basis: auto; max-width: none; width: 100%; }
+      .footer-note { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span> CLASS WRAPPED <span style="color:#85877f;font-weight:500">/ 2026</span></div>
+      <div class="top-actions">
+        <button class="button" id="reload-csv" type="button">↻ <span>Use another CSV</span></button>
+        <button class="button primary" id="download-csv" type="button">↓ <span>Download CSV</span></button>
+        <input id="csv-file" type="file" accept=".csv,text/csv">
+      </div>
+    </header>
+
+    <section class="hero-row" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">The class, in numbers</p>
+        <h1 id="page-title">A little snapshot<br>of our class.</h1>
+        <p class="intro">Every answer, one big picture. Explore what everyone picked, how the class spends its time, and all the one-of-a-kind answers.</p>
+      </div>
+      <div class="hero-badge">● &nbsp; Anonymous class survey</div>
+    </section>
+
+    <section class="stats" id="stats" aria-label="Survey highlights"></section>
+
+    <section aria-labelledby="results-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="results-title">The full picture</h2>
+          <p>Every distinct answer is shown as a bar, with its response count. Scroll the page to see them all.</p>
+        </div>
+        <span class="section-kicker" id="chart-count"></span>
+      </div>
+      <div class="charts" id="charts"></div>
+    </section>
+
+    <section class="options-section" aria-labelledby="options-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="options-title">Every option, accounted for</h2>
+          <p>Distinct answers selected in each question, with the number of students who chose them.</p>
+        </div>
+      </div>
+      <div class="option-toolbar">
+        <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="option-search" class="search" type="search" placeholder="Find an answer or question…" autocomplete="off"></label>
+        <span class="option-count" id="option-count"></span>
+      </div>
+      <div class="option-groups" id="option-groups"></div>
+    </section>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <footer class="footer-note">
+      <span>Class survey · Group results only · Blank answers are not counted in charts.</span>
+      <span id="source-note">Data from Class survey.csv</span>
+    </footer>
+  </main>
+  <script src="survey-data.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const fields = [
+        { key: "Section", label: "Section", icon: "⌂", kind: "category" },
+        { key: "Hours of sleep last night", label: "Hours of sleep last night", icon: "☾", kind: "number" },
+        { key: "Tea, coffee or neither", label: "Tea, coffee or neither", icon: "☕", kind: "category" },
+        { key: "Biryani, dosa or pizza, if you could only eat one forever?", label: "Biryani, dosa or pizza?", icon: "✳", kind: "category" },
+        { key: "Favourite programming language", label: "Favourite programming language", icon: "</>", kind: "category" },
+        { key: "How comfortable are you with python", label: "Python comfort (1–5)", icon: "⌘", kind: "number" },
+        { key: "Do you already use AI tools for coding?", label: "AI tools for coding", icon: "✦", kind: "category" },
+        { key: "How familiar are you with Git", label: "Git familiarity (1–5)", icon: "⑂", kind: "number" },
+        { key: "Daily screen time in hours", label: "Daily screen time (hours)", icon: "▣", kind: "number" },
+        { key: "Commute to college in minutes", label: "Commute to college (minutes)", icon: "↗", kind: "number" },
+        { key: "Favorite movie watched in 2026", label: "Favourite movie watched in 2026", icon: "▶", kind: "category" },
+        { key: "Favourite IPL team", label: "Favourite IPL team", icon: "◉", kind: "category" },
+        { key: "How do you listen to music?", label: "How do you listen to music?", icon: "♫", kind: "multi" },
+        { key: "Favourite singer", label: "Favourite singer", icon: "♫", kind: "category" },
+        { key: "How many minutes did you listen to music in your most recent Wrapped (Spotify or YouTube Music) - optional", label: "Music minutes in latest Wrapped", icon: "◷", kind: "category", note: "Free-text answers are shown as entered; some are not numeric." }
+      ];
+
+      const charts = document.getElementById("charts");
+      const stats = document.getElementById("stats");
+      const optionGroups = document.getElementById("option-groups");
+      const optionSearch = document.getElementById("option-search");
+      const status = document.getElementById("status");
+      let surveyRows = [];
+      let latestOptions = [];
+      let activeCsv = "";
+
+      function parseCsv(text) {
+        const table = [];
+        let row = [];
+        let cell = "";
+        let quoted = false;
+        for (let i = 0; i < text.length; i += 1) {
+          const char = text[i];
+          if (quoted) {
+            if (char === '"' && text[i + 1] === '"') {
+              cell += '"';
+              i += 1;
+            } else if (char === '"') {
+              quoted = false;
+            } else {
+              cell += char;
+            }
+          } else if (char === '"' && cell.length === 0) {
+            quoted = true;
+          } else if (char === ",") {
+            row.push(cell);
+            cell = "";
+          } else if (char === "\n" || char === "\r") {
+            if (char === "\r" && text[i + 1] === "\n") i += 1;
+            row.push(cell);
+            if (row.some(value => value.trim() !== "")) table.push(row);
+            row = [];
+            cell = "";
+          } else {
+            cell += char;
+          }
+        }
+        if (cell.length || row.length) {
+          row.push(cell);
+          if (row.some(value => value.trim() !== "")) table.push(row);
+        }
+        if (quoted) throw new Error("The CSV has an unclosed quoted field.");
+        if (table.length < 2) throw new Error("The CSV needs a header row and at least one response.");
+        const headers = table[0].map((value, index) => index === 0 ? value.replace(/^\uFEFF/, "").trim() : value.trim());
+        return table.slice(1).map(values => Object.fromEntries(headers.map((header, index) => [header, values[index] || ""])));
+      }
+
+      function getOptions(field, rows) {
+        const entries = new Map();
+        let missing = 0;
+        rows.forEach(row => {
+          const raw = (row[field.key] || "").trim();
+          if (!raw) {
+            missing += 1;
+            return;
+          }
+          const answers = field.kind === "multi" ? raw.split(";").map(value => value.trim()).filter(Boolean) : [raw];
+          answers.forEach(answer => {
+            const normalized = answer.replace(/\s+/g, " ").trim();
+            const key = normalized.toLocaleLowerCase();
+            const entry = entries.get(key) || { label: normalized, count: 0, number: Number(normalized) };
+            entry.count += 1;
+            entries.set(key, entry);
+          });
+        });
+        const values = Array.from(entries.values());
+        if (field.kind === "number") {
+          values.sort((a, b) => {
+            const aNumeric = Number.isFinite(a.number);
+            const bNumeric = Number.isFinite(b.number);
+            return aNumeric && bNumeric ? a.number - b.number : aNumeric ? -1 : bNumeric ? 1 : a.label.localeCompare(b.label);
+          });
+        } else {
+          values.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+        }
+        return { values, missing };
+      }
+
+      function formatCount(value) {
+        return new Intl.NumberFormat().format(value);
+      }
+
+      function renderStats(rows, results) {
+        const totalOptions = results.reduce((sum, item) => sum + item.values.length, 0);
+        const sleepValues = rows
+          .map(row => (row[fields[1].key] || "").trim())
+          .filter(value => value !== "")
+          .map(Number)
+          .filter(value => Number.isFinite(value) && value >= 0 && value <= 24);
+        const aiAnswers = results[6].values;
+        const yes = aiAnswers.find(value => value.label.toLocaleLowerCase() === "yes");
+        const cards = [
+          { label: "Responses", value: formatCount(rows.length), detail: "students in the survey", icon: "↗" },
+          { label: "Questions covered", value: formatCount(fields.length), detail: "every survey question", icon: "▤" },
+          { label: "Distinct answers", value: formatCount(totalOptions), detail: "across all questions", icon: "✳" },
+          { label: "Average sleep", value: sleepValues.length ? `${(sleepValues.reduce((a, b) => a + b, 0) / sleepValues.length).toFixed(1)}h` : "—", detail: `${sleepValues.length} valid numeric answers`, icon: "☾" }
+        ];
+        stats.innerHTML = cards.map(card => `
+          <article class="stat">
+            <div class="stat-label">${card.label}<span class="stat-icon" aria-hidden="true">${card.icon}</span></div>
+            <div class="stat-value">${card.value}</div>
+            <div class="stat-detail">${card.detail}</div>
+          </article>`).join("");
+        const ai = yes ? ` · ${Math.round(yes.count / rows.length * 100)}% said yes to AI tools` : "";
+        document.querySelector(".hero-badge").textContent = `●  ${formatCount(rows.length)} anonymous responses${ai}`;
+      }
+
+      function renderCharts(rows, results) {
+        charts.innerHTML = fields.map((field, index) => {
+          const result = results[index];
+          const max = Math.max(1, ...result.values.map(value => value.count));
+          const bars = result.values.map(value => {
+            const width = Math.max(2, value.count / max * 100);
+            const percent = field.kind === "multi" ? "" : ` title="${Math.round(value.count / Math.max(1, rows.length - result.missing) * 100)}% of answered responses"`;
+            return `<div class="bar-row">
+              <span class="bar-label" title="${escapeHtml(value.label)}">${escapeHtml(value.label)}</span>
+              <span class="bar-track" role="img" aria-label="${escapeHtml(value.label)}: ${value.count}"><span class="bar-fill" style="width:${width}%"${percent}></span></span>
+              <span class="bar-count">${value.count}</span>
+            </div>`;
+          }).join("");
+          const responseLabel = field.kind === "multi"
+            ? `${rows.length - result.missing} responses · selections can overlap`
+            : `${rows.length - result.missing} of ${rows.length} answered`;
+          const note = field.note ? `<p class="chart-note">${field.note}</p>` : "";
+          return `<article class="chart-card">
+            <div class="card-heading"><h3>${escapeHtml(field.label)}</h3><span class="card-icon" aria-hidden="true">${field.icon}</span></div>
+            <div class="card-meta">${responseLabel} · ${result.values.length} distinct ${result.values.length === 1 ? "answer" : "answers"}</div>
+            <div class="chart-rows">${bars || '<div class="empty-chart">No answers yet.</div>'}</div>
+            ${note}
+          </article>`;
+        }).join("");
+        document.getElementById("chart-count").textContent = `${fields.length} QUESTIONS`;
+      }
+
+      function renderOptions(results) {
+        latestOptions = fields.map((field, index) => ({ field, values: results[index].values }));
+        const query = optionSearch.value.trim().toLocaleLowerCase();
+        const groups = latestOptions.map(({ field, values }) => {
+          const matching = values.filter(value => !query || field.label.toLocaleLowerCase().includes(query) || value.label.toLocaleLowerCase().includes(query));
+          if (!matching.length && query) return "";
+          const chips = matching.map(value => `<span class="option-chip" title="${escapeHtml(value.label)}">${escapeHtml(value.label)}<strong>${value.count}</strong></span>`).join("");
+          return `<article class="option-group">
+            <h3>${escapeHtml(field.label)}</h3>
+            <div class="option-list">${chips || '<span class="option-empty">No selected answers</span>'}</div>
+          </article>`;
+        }).join("");
+        optionGroups.innerHTML = groups || '<p class="option-empty">No answers match that search.</p>';
+        const filteredCount = latestOptions.reduce((sum, item) => sum + item.values.filter(value => !query || item.field.label.toLocaleLowerCase().includes(query) || value.label.toLocaleLowerCase().includes(query)).length, 0);
+        document.getElementById("option-count").textContent = `${filteredCount} distinct options`;
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+      }
+
+      function render(rows) {
+        if (!rows.length) throw new Error("No survey responses were found.");
+        const headers = new Set(Object.keys(rows[0]));
+        const missingHeaders = fields.filter(field => !headers.has(field.key)).map(field => field.label);
+        if (missingHeaders.length) throw new Error(`CSV is missing required columns: ${missingHeaders.join(", ")}.`);
+        surveyRows = rows;
+        const results = fields.map(field => getOptions(field, rows));
+        renderStats(rows, results);
+        renderCharts(rows, results);
+        renderOptions(results);
+        status.className = "status";
+        status.textContent = "";
+      }
+
+      function loadFile(file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const csv = String(reader.result || "");
+            render(parseCsv(csv));
+            activeCsv = csv;
+            document.getElementById("source-note").textContent = `Loaded ${file.name}`;
+            status.textContent = `Loaded ${formatCount(surveyRows.length)} responses from ${file.name}.`;
+          } catch (error) {
+            status.className = "status error";
+            status.textContent = error.message;
+          }
+        };
+        reader.onerror = () => {
+          status.className = "status error";
+          status.textContent = "Could not read the selected CSV file.";
+        };
+        reader.readAsText(file);
+      }
+
+      document.getElementById("reload-csv").addEventListener("click", () => document.getElementById("csv-file").click());
+      document.getElementById("csv-file").addEventListener("change", event => {
+        const file = event.target.files && event.target.files[0];
+        if (file) loadFile(file);
+        event.target.value = "";
+      });
+      document.getElementById("download-csv").addEventListener("click", () => {
+        const blob = new Blob([activeCsv], { type: "text/csv;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "class-survey-results.csv";
+        link.click();
+        URL.revokeObjectURL(link.href);
+      });
+      optionSearch.addEventListener("input", () => renderOptions(latestOptions.map(item => ({ values: item.values }))));
+
+      try {
+        if (typeof window.SURVEY_CSV !== "string") throw new Error("Survey data file was not found. Keep survey-data.js next to index.html.");
+        activeCsv = window.SURVEY_CSV;
+        render(parseCsv(window.SURVEY_CSV));
+      } catch (error) {
+        status.className = "status error";
+        status.textContent = error.message;
+      }
+    })();
+  </script>
+</body>
+</html>
